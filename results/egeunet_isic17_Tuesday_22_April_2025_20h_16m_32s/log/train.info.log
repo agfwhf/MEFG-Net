@@ -1,0 +1,53 @@
+2025-04-22 20:16:32 - #----------Config info----------#
+2025-04-22 20:16:32 - network: egeunet,
+2025-04-22 20:16:32 - model_config: {'num_classes': 3, 'input_channels': 3, 'c_list': [8, 16, 24, 32, 48, 64], 'bridge': True, 'gt_ds': True, 'use_dpag': True, 'use_edge_supervision': True, 'edge_ch_list': [4, 8, 12, 16, 20, 24], 'adp_dilations': [1, 2, 4, 6], 'adp_reduction': 16},
+2025-04-22 20:16:32 - datasets: isic17,
+2025-04-22 20:16:32 - data_path: ./data/,
+2025-04-22 20:16:32 - class_weights: tensor([0.5000, 1.0000, 2.0000], device='cuda:0'),
+2025-04-22 20:16:32 - criterion: MultiClassDiceCE(
+  (ce): CrossEntropyLoss()
+  (dice): DiceLoss()
+),
+2025-04-22 20:16:32 - pretrained_path: ./pre_trained/,
+2025-04-22 20:16:32 - num_classes: 3,
+2025-04-22 20:16:32 - input_size_h: 3072,
+2025-04-22 20:16:32 - input_size_w: 3072,
+2025-04-22 20:16:32 - input_channels: 3,
+2025-04-22 20:16:32 - distributed: False,
+2025-04-22 20:16:32 - local_rank: -1,
+2025-04-22 20:16:32 - num_workers: 0,
+2025-04-22 20:16:32 - seed: 42,
+2025-04-22 20:16:32 - world_size: None,
+2025-04-22 20:16:32 - rank: None,
+2025-04-22 20:16:32 - amp: False,
+2025-04-22 20:16:32 - gpu_id: 0,
+2025-04-22 20:16:32 - batch_size: 1,
+2025-04-22 20:16:32 - epochs: 300,
+2025-04-22 20:16:32 - work_dir: results/egeunet_isic17_Tuesday_22_April_2025_20h_16m_32s/,
+2025-04-22 20:16:32 - print_interval: 20,
+2025-04-22 20:16:32 - val_interval: 30,
+2025-04-22 20:16:32 - save_interval: 100,
+2025-04-22 20:16:32 - threshold: 0.5,
+2025-04-22 20:16:32 - train_transformer: Compose(
+    <utils.myNormalize object at 0x7f7f1deec2d0>
+    <utils.myToTensor object at 0x7f7f1f30c250>
+    <utils.myRandomHorizontalFlip object at 0x7f7f1ec2eb90>
+    <utils.myRandomVerticalFlip object at 0x7f7f1e25ca50>
+    <utils.myRandomRotation object at 0x7f7f1df19750>
+    <utils.myResize object at 0x7f7f1df19550>
+),
+2025-04-22 20:16:32 - test_transformer: Compose(
+    <utils.myNormalize object at 0x7f7f1df3ecd0>
+    <utils.myToTensor object at 0x7f7f1df3eb50>
+    <utils.myResize object at 0x7f7f1df3ec90>
+),
+2025-04-22 20:16:32 - opt: AdamW,
+2025-04-22 20:16:32 - lr: 0.001,
+2025-04-22 20:16:32 - betas: (0.9, 0.999),
+2025-04-22 20:16:32 - eps: 1e-08,
+2025-04-22 20:16:32 - weight_decay: 0.01,
+2025-04-22 20:16:32 - amsgrad: False,
+2025-04-22 20:16:32 - sch: CosineAnnealingLR,
+2025-04-22 20:16:32 - T_max: 50,
+2025-04-22 20:16:32 - eta_min: 1e-05,
+2025-04-22 20:16:32 - last_epoch: -1,

@@ -1,0 +1,64 @@
+2025-04-24 12:43:52 - 开始测试流程
+2025-04-24 12:43:52 - 初始化模型...
+2025-04-24 12:43:52 - 加载权重: results/./改DOAG+ADP/checkpoints/best.pth
+2025-04-24 12:43:52 - 准备测试数据集...
+2025-04-24 12:43:52 - 开始测试推理...
+2025-04-24 12:43:57 - 测试过程出错: too many values to unpack (expected 2)
+Traceback (most recent call last):
+  File "/root/改DPAG+ADP/1111.py", line 160, in <module>
+    test_loss = test_one_epoch(
+                ^^^^^^^^^^^^^^^
+  File "/root/改DPAG+ADP/1111.py", line 42, in test_one_epoch
+    for i, (img, mask) in enumerate(tqdm(test_loader)):
+           ^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+2025-04-24 12:48:23 - 开始测试流程
+2025-04-24 12:48:23 - 初始化模型...
+2025-04-24 12:48:23 - 加载权重: results/./改DOAG+ADP/checkpoints/best.pth
+2025-04-24 12:48:23 - 准备测试数据集...
+2025-04-24 12:48:23 - 开始测试推理...
+2025-04-24 12:48:29 - 测试过程出错: cross_entropy_loss(): argument 'input' (position 1) must be Tensor, not str
+Traceback (most recent call last):
+  File "/root/改DPAG+ADP/1111.py", line 160, in <module>
+    test_loss = test_one_epoch(
+                ^^^^^^^^^^^^^^^
+  File "/root/改DPAG+ADP/1111.py", line 48, in test_one_epoch
+    loss = criterion(out, mask)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/改DPAG+ADP/utils.py", line 482, in forward
+    ce_loss = self.ce(pred, target)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/loss.py", line 1188, in forward
+    return F.cross_entropy(input, target, weight=self.weight,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/functional.py", line 3104, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(input, target, weight, _Reduction.get_enum(reduction), ignore_index, label_smoothing)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cross_entropy_loss(): argument 'input' (position 1) must be Tensor, not str
+2025-04-24 12:56:28 - 开始测试流程
+2025-04-24 12:56:28 - 初始化模型...
+2025-04-24 12:56:28 - 加载权重: results/./改DOAG+ADP/checkpoints/best.pth
+2025-04-24 12:56:28 - 准备测试数据集...
+2025-04-24 12:56:28 - 开始测试推理...
+2025-04-24 13:11:31 - 开始测试流程
+2025-04-24 13:11:31 - 初始化模型...
+2025-04-24 13:11:31 - 加载权重: results/./改DOAG+ADP/checkpoints/best.pth
+2025-04-24 13:11:31 - 准备测试数据集...
+2025-04-24 13:11:31 - 开始测试推理...
+2025-04-24 14:12:06 - 开始测试流程
+2025-04-24 14:12:06 - 初始化模型...
+2025-04-24 14:12:06 - 加载权重: results/./改DOAG+ADP/checkpoints/best.pth
+2025-04-24 14:12:06 - 准备测试数据集...
+2025-04-24 14:12:06 - 开始测试推理...
