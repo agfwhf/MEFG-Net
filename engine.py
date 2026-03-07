@@ -159,15 +159,13 @@ def test_one_epoch(test_loader, model, criterion, logger, config, test_data_name
         for i, (img, mask, edges) in enumerate(tqdm(test_loader)):
             img, mask = img.cuda(), mask.cuda()
         
-            out = model(img, edges)
-        
-            # 修改1：获取分割输出
+            out = model(img, edges)        
+       
             seg_output = out['segmentation']
         
-            # 修改2：计算损失时使用正确输出
             loss = criterion(seg_output, mask) + out.get('edge_loss', 0)
 
-            # 修改3：对分割输出进行softmax
+
             pred = torch.softmax(seg_output, dim=1)  # 正确访问分割结果
             class_pred = pred.argmax(dim=1)
             
