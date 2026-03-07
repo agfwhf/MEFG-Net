@@ -165,19 +165,19 @@ class ADPModule(nn.Module):
         self.in_channels = in_channels
         self.dilation_rates = dilations
         
-        # 改进1：增强特征预处理
+       
         self.pre_conv = nn.Sequential(
             nn.Conv2d(in_channels, in_channels, 3, padding=1, groups=4),
             nn.GroupNorm(4, in_channels),
             nn.GELU()
         )
         
-        # 多膨胀率分支
+        
         self.branches = nn.ModuleList([
             self._make_branch(in_channels, d) for d in self.dilation_rates
         ])
         
-        # 改进2：动态权重生成网络（空间自适应）
+        
         self.weight_net = nn.Sequential(
             nn.Conv2d(
                 in_channels, 
@@ -225,7 +225,7 @@ class ADPModule(nn.Module):
         
         return self.skip(x) + weighted
 
-# ==================== 新增边缘路径模块 ====================
+
 class EdgeEncoder(nn.Module):
     """改进的边缘编码器，使用可学习的边缘检测核"""
     def __init__(self, in_ch=3, ch_list=[4,8,12,16,20,24]):
@@ -288,7 +288,7 @@ class EdgeEncoder(nn.Module):
         return features
 
 class DPAG(nn.Module):
-    """增强版双路径注意力门控"""
+    
     def __init__(self, main_ch, edge_ch):
         super().__init__()
         
@@ -347,8 +347,8 @@ class EGEUNet(nn.Module):
                  input_channels=3, 
                  c_list=[8,16,24,32,48,64], 
                  bridge=True, gt_ds=True,
-                 adp_layers=[1,1,1,1,1,0],  # 添加参数定义
-                 adp_dilations=[1,2,4,6],  # 添加参数定义
+                 adp_layers=[1,1,1,1,1,0],  
+                 adp_dilations=[1,2,4,6],  
                  adp_reduction=16,
                  reduction_ratio=16,
                  edge_ch_list=[4, 8, 12, 16, 20, 24],  
@@ -370,7 +370,7 @@ class EGEUNet(nn.Module):
         
         self.use_edge_supervision = use_edge_supervision
 
-        # ========== 新增边缘路径 ==========
+
         if self.use_dpag:
             # 边缘编码器
             self.edge_encoder = EdgeEncoder(input_channels, edge_ch_list)
@@ -389,7 +389,7 @@ class EGEUNet(nn.Module):
             ])
         else:
             self.edge_head = None  # 明确设置为None
-        # # 添加边缘监督头
+
         # self.edge_head = nn.ModuleList([
         #     nn.Conv2d(ch, 1, 1) for ch in edge_ch_list
         # ])
@@ -522,10 +522,10 @@ class EGEUNet(nn.Module):
         out = F.gelu(F.max_pool2d(self.ebn1(self.encoder1(x)),2,2))
         out = self.adp_modules[0](out)  # 第1层后接入ADP
         # t1 = out # b, c0, H/2, W/2
-        # 新增DPAG融合
+        
         if self.use_dpag:
             out = self.dpag_layers[0](out, edge_features[0])  # 主路径+边缘路径融合
-        t1 = out  # 后续保持原有GAB流程
+        t1 = out  
 
         out = F.gelu(F.max_pool2d(self.ebn2(self.encoder2(out)),2,2))
         out = self.adp_modules[1](out)  # 第2层后接入ADP
